@@ -1,0 +1,35 @@
+{
+  "name": "circle-smart-contract-platform",
+  "version": "1.0.0",
+  "description": "Smart contract deployment and interaction using Circle's Contracts SDK - ERC-20 deployment, contract calls, event monitoring",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "test": "jest --runInBand",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src/**/*.ts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": ["circle", "smart-contracts", "erc20", "usdc", "blockchain", "contracts-sdk"],
+  "author": "Oliver Anyanwu",
+  "dependencies": {
+    "@circle-fin/smart-contract-platform": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^9.5.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.2",
+    "ts-jest": "^29.1.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.2"
+  }
+}

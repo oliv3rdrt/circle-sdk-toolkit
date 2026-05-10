@@ -1,0 +1,31 @@
+{
+  "name": "circle-cctp-bridge",
+  "version": "1.0.0",
+  "description": "Cross-chain USDC transfers using Circle's Cross-Chain Transfer Protocol (CCTP) - fast and standard transfer flows",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src/**/*.ts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": ["circle", "cctp", "usdc", "cross-chain", "bridge", "blockchain"],
+  "author": "Oliver Anyanwu",
+  "dependencies": {
+    "@circle-fin/developer-controlled-wallets": "^3.0.0",
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^9.5.0",
+    "prettier": "^3.3.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.2"
+  }
+}
