@@ -55,9 +55,3 @@ export async function pollForAttestation(
     `Attestation timed out for ${messageHash} after ${timeoutMs}ms (${attempts} attempts)`
   );
 }
-
-export function hashMessage(messageBytes: string): string {
-  // keccak256 hash of the raw message bytes returned from the burn transaction
-  const { ethers } = require("ethers");
-  return ethers.keccak256(messageBytes);
-}
