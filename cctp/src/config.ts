@@ -18,4 +18,8 @@ export const config = {
   transferAmount: parseInt(process.env.TRANSFER_AMOUNT ?? "1000000", 10),
   attestationPollInterval: parseInt(process.env.ATTESTATION_POLL_INTERVAL ?? "5000", 10),
   attestationTimeout: parseInt(process.env.ATTESTATION_TIMEOUT ?? "300000", 10),
+  // Attestation service base URL. Defaults to the sandbox; set ATTESTATION_BASE_URL
+  // to the production host (https://iris-api.circle.com/v1/attestations) for mainnet.
+  attestationBaseUrl:
+    process.env.ATTESTATION_BASE_URL ?? "https://iris-api-sandbox.circle.com/v1/attestations",
 } as const;

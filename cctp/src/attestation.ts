@@ -1,7 +1,5 @@
 import axios from "axios";
-
-// CCTP attestation service endpoint
-const ATTESTATION_BASE_URL = "https://iris-api-sandbox.circle.com/v1/attestations";
+import { config } from "./config";
 
 export type AttestationStatus = "pending_confirmations" | "complete";
 
@@ -11,7 +9,7 @@ export interface AttestationResponse {
 }
 
 export async function fetchAttestation(messageHash: string): Promise<AttestationResponse> {
-  const url = `${ATTESTATION_BASE_URL}/${messageHash}`;
+  const url = `${config.attestationBaseUrl}/${messageHash}`;
   const { data } = await axios.get<AttestationResponse>(url);
   return data;
 }
