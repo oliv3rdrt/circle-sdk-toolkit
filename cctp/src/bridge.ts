@@ -62,10 +62,12 @@ export async function standardTransfer(params: {
   if (!burnTxHash) throw new Error("Burn transaction failed - no txHash returned");
   console.log(`  Burn tx: ${burnTxHash}`);
 
-  // Step 2: Extract message bytes and hash from burn tx receipt
+  // Step 2: Extract message bytes and hash from burn tx receipt.
+  // Circle hands back the hash before the transaction is mined, so wait for the
+  // receipt (up to the timeout) instead of reading it once and getting null.
   const provider = new ethers.JsonRpcProvider(srcChain.rpcUrl);
-  const receipt = await provider.getTransactionReceipt(burnTxHash);
-  if (!receipt) throw new Error("Could not fetch burn transaction receipt");
+  const receipt = await provider.waitForTransaction(burnTxHash, 1, 120_000);
+  if (!receipt) throw new Error("Timed out waiting for the burn transaction to be mined");
 
   const messageBytes = extractMessageBytes(receipt);
   const messageHash = ethers.keccak256(messageBytes);
