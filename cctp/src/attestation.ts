@@ -28,14 +28,26 @@ export async function pollForAttestation(
 
   while (Date.now() < deadline) {
     attempts++;
-    const result = await fetchAttestation(messageHash);
+    try {
+      const result = await fetchAttestation(messageHash);
 
-    if (result.status === "complete" && result.attestation) {
-      console.log(`Attestation received after ${attempts} attempt(s)`);
-      return result.attestation;
+      if (result.status === "complete" && result.attestation) {
+        console.log(`Attestation received after ${attempts} attempt(s)`);
+        return result.attestation;
+      }
+
+      console.log(`  [attempt ${attempts}] status=${result.status} - retrying in ${pollIntervalMs}ms`);
+    } catch (error) {
+      // Early on, the endpoint returns 404 until the message is indexed, and
+      // transient network errors can happen too. Neither should abort the
+      // transfer, so treat them as still pending and keep polling. Anything else
+      // is a real failure and is rethrown.
+      const stillPending =
+        axios.isAxiosError(error) &&
+        (error.response === undefined || error.response.status === 404);
+      if (!stillPending) throw error;
+      console.log(`  [attempt ${attempts}] not indexed yet - retrying in ${pollIntervalMs}ms`);
     }
-
-    console.log(`  [attempt ${attempts}] status=${result.status} - retrying in ${pollIntervalMs}ms`);
     await new Promise((r) => setTimeout(r, pollIntervalMs));
   }
 
