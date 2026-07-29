@@ -24,7 +24,7 @@ async function run() {
   const tx = await sendUsdc({
     walletId: sender.id,
     destinationAddress: receiver.address,
-    amount: 0.5,
+    amount: "0.5",
     blockchain: config.blockchain,
   });
 

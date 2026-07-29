@@ -11,11 +11,19 @@
     "format": "prettier --write src/**/*.ts",
     "clean": "rm -rf dist"
   },
-  "keywords": ["circle", "usdc", "wallets", "developer-controlled", "blockchain", "web3"],
+  "keywords": [
+    "circle",
+    "usdc",
+    "wallets",
+    "developer-controlled",
+    "blockchain",
+    "web3"
+  ],
   "author": "Oliver Anyanwu",
   "dependencies": {
     "@circle-fin/developer-controlled-wallets": "^3.0.0",
     "dotenv": "^16.4.5",
+    "ethers": "^6.13.1",
     "uuid": "^10.0.0"
   },
   "devDependencies": {

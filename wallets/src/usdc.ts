@@ -1,6 +1,18 @@
+import { parseUnits } from "ethers";
 import { sendTransaction, waitForTransaction, TransactionResult } from "./transactions";
 import { getUsdcBalance, formatUsdc } from "./balances";
 import { getClient } from "./client";
+
+// USDC has 6 decimals. Convert a decimal string to base units without any
+// floating-point rounding, and reject anything with more than 6 decimals so a
+// too-precise amount is never silently truncated.
+function toUsdcBaseUnits(amount: string): string {
+  const fraction = amount.split(".")[1] ?? "";
+  if (fraction.length > 6) {
+    throw new Error(`USDC supports at most 6 decimals, got: ${amount}`);
+  }
+  return parseUnits(amount, 6).toString();
+}
 
 // Circle's USDC token IDs per testnet chain
 // Full list: https://developers.circle.com/w3s/supported-blockchains-and-currencies
@@ -14,8 +26,8 @@ const USDC_TOKEN_IDS: Record<string, string> = {
 export async function sendUsdc(params: {
   walletId: string;
   destinationAddress: string;
-  /** Amount in whole USDC units (e.g. 1.5 for 1.5 USDC) */
-  amount: number;
+  /** Amount in whole USDC units as a decimal string (e.g. "1.5" for 1.5 USDC) */
+  amount: string;
   blockchain: string;
   waitForConfirmation?: boolean;
 }): Promise<TransactionResult> {
@@ -24,8 +36,8 @@ export async function sendUsdc(params: {
     throw new Error(`No USDC token ID configured for chain: ${params.blockchain}`);
   }
 
-  // Convert to smallest unit (6 decimals)
-  const rawAmount = (params.amount * 1_000_000).toFixed(0);
+  // Convert to smallest unit (6 decimals) without floating-point rounding.
+  const rawAmount = toUsdcBaseUnits(params.amount);
 
   console.log(
     `Sending ${params.amount} USDC from wallet ${params.walletId} -> ${params.destinationAddress}`
